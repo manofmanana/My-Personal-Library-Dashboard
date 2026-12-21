@@ -2,6 +2,7 @@
 
 Colors and base fonts live in .streamlit/config.toml; this file only adds what the theme can't.
 """
+
 import html
 
 import plotly.graph_objects as go
@@ -93,7 +94,9 @@ def hero(eyebrow: str, title: str, subtitle: str, image: str = "app/static/banne
 
 
 def quote(text: str, author: str):
-    st.html(f'<blockquote class="quote">“{html.escape(text)}”<cite>— {html.escape(author)}</cite></blockquote>')
+    st.html(
+        f'<blockquote class="quote">“{html.escape(text)}”<cite>— {html.escape(author)}</cite></blockquote>'
+    )
 
 
 def stat_cards(cards):
@@ -128,7 +131,9 @@ def _register_chart_template():
     template = go.layout.Template()
     template.layout = go.Layout(
         font=dict(family="Inter, sans-serif", color=INK, size=13),
-        title=dict(font=dict(family="Fraunces, Georgia, serif", size=18, color=INK), x=0, xanchor="left"),
+        title=dict(
+            font=dict(family="Fraunces, Georgia, serif", size=18, color=INK), x=0, xanchor="left"
+        ),
         paper_bgcolor="rgba(0,0,0,0)",
         plot_bgcolor="rgba(0,0,0,0)",
         colorway=PALETTE,
