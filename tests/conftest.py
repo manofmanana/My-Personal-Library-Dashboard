@@ -1,4 +1,3 @@
-import os
 import shutil
 import sys
 from pathlib import Path
@@ -16,6 +15,7 @@ def db_path(tmp_path, monkeypatch):
     shutil.copy(ROOT / "books_normalized.db", path)
     monkeypatch.setenv("LIBRARY_DB", str(path))
     from app import db_utils
+
     monkeypatch.setattr(db_utils, "DB_PATH", str(path))
     return str(path)
 
@@ -24,6 +24,7 @@ def db_path(tmp_path, monkeypatch):
 def empty_db(tmp_path):
     """A brand-new database built from schema.sql."""
     import sqlite3
+
     path = tmp_path / "empty.db"
     with sqlite3.connect(path) as conn:
         conn.executescript((ROOT / "schema.sql").read_text())

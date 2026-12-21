@@ -1,4 +1,5 @@
 """Render every page with Streamlit's test runner and make sure nothing crashes."""
+
 from streamlit.testing.v1 import AppTest
 
 PAGE = """

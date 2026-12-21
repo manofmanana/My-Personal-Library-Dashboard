@@ -17,7 +17,9 @@ def test_add_edit_and_remove_a_book(empty_db):
     books = db_utils.get_books(empty_db)
     assert books.loc[0, "title"] == "Dune" and books.loc[0, "rating"] == 4.6
 
-    db_utils.update_book(book_id, "Dune Messiah", "Frank Herbert", "Sci-Fi", 2025, 4.0, db_path=empty_db)
+    db_utils.update_book(
+        book_id, "Dune Messiah", "Frank Herbert", "Sci-Fi", 2025, 4.0, db_path=empty_db
+    )
     books = db_utils.get_books(empty_db)
     assert books.loc[0, "title"] == "Dune Messiah" and books.loc[0, "rating"] == 4.0
 
@@ -27,7 +29,9 @@ def test_add_edit_and_remove_a_book(empty_db):
 
 def test_numpy_ids_are_stored_as_numbers(empty_db):
     book_id = db_utils.add_book("Beloved", "Toni Morrison", "Fiction", 2024, 5.0, db_path=empty_db)
-    db_utils.update_book(np.int64(book_id), "Beloved", "Toni Morrison", "Fiction", 2024, 4.9, db_path=empty_db)
+    db_utils.update_book(
+        np.int64(book_id), "Beloved", "Toni Morrison", "Fiction", 2024, 4.9, db_path=empty_db
+    )
     with sqlite3.connect(empty_db) as conn:
         assert conn.execute("SELECT typeof(book_id) FROM ratings").fetchall() == [("integer",)]
 
@@ -53,11 +57,18 @@ def test_tidy_merges_genres_and_removes_leftovers(empty_db):
         assert conn.execute("SELECT name FROM genres").fetchall() == [("Sci-Fi",)]
         assert conn.execute("SELECT name FROM authors").fetchall() == [("Kept",)]
         assert conn.execute("SELECT book_id FROM ratings").fetchall() == [(1,)]
-        assert conn.execute("SELECT cover_url FROM books WHERE id = 1").fetchone() == ("https://books.google.com/x",)
-        indexes = {r[0] for r in conn.execute("SELECT name FROM sqlite_master WHERE type = 'index'")}
+        assert conn.execute("SELECT cover_url FROM books WHERE id = 1").fetchone() == (
+            "https://books.google.com/x",
+        )
+        indexes = {
+            r[0] for r in conn.execute("SELECT name FROM sqlite_master WHERE type = 'index'")
+        }
         assert "idx_books_genre" in indexes
 
 
 def test_openlibrary_link_prefers_isbn():
     assert db_utils.openlibrary_link("Dune", "Herbert", "123") == "https://openlibrary.org/isbn/123"
-    assert db_utils.openlibrary_link("Dune", "Frank Herbert", None) == "https://openlibrary.org/search?q=Dune+Frank+Herbert"
+    assert (
+        db_utils.openlibrary_link("Dune", "Frank Herbert", None)
+        == "https://openlibrary.org/search?q=Dune+Frank+Herbert"
+    )
