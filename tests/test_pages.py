@@ -43,10 +43,12 @@ def test_maintenance_locked_without_password(db_path, monkeypatch):
 def test_maintenance_unlocks_with_password(db_path, monkeypatch):
     monkeypatch.setenv("ADMIN_PASSWORD", "open sesame")
     at = run_page("manage")
-    at.text_input[0].input("wrong").run()
+    # Inside st.form, typing does not rerun the app: the value is sent with the
+    # submit click. Type and click in one run, as a browser does.
+    at.text_input[0].input("wrong")
     at.button[0].click().run()
     assert any("Incorrect" in e.value for e in at.error)
-    at.text_input[0].input("open sesame").run()
+    at.text_input[0].input("open sesame")
     at.button[0].click().run()
     assert not at.exception
     assert [t.label for t in at.tabs] == ["Add a book", "Edit a book", "Remove a book"]
